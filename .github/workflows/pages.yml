@@ -1,0 +1,70 @@
+name: Deploy project page
+
+# Publishes site/ to GitHub Pages.
+#
+# One-time setup, in the repository's Settings → Pages:
+#   Build and deployment → Source → "GitHub Actions"
+# Without that, this workflow runs and the deploy step fails with a 404.
+#
+# site/ is deployed rather than docs/, so the markdown documentation stays
+# markdown — readable on GitHub, diffable in review — instead of being fed
+# through Jekyll and rendered twice.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a deploy in progress: a half-published site is worse than a
+# slightly stale one. Queued runs collapse to the latest.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the page is self-contained
+        run: |
+          # Every local asset the page references must exist. A missing
+          # screenshot is invisible in review and obvious to every visitor.
+          missing=0
+          for f in $(grep -oE '(src|href)="assets/[^"]+"' site/index.html \
+                     | sed -E 's/.*"assets\/(.*)"/\1/' | sort -u); do
+            if [ ! -f "site/assets/$f" ]; then
+              echo "::error::missing asset site/assets/$f"; missing=1
+            fi
+          done
+          for f in $(grep -oE "url\('assets/[^']+'\)" site/index.html \
+                     | sed -E "s/.*assets\/(.*)'\)/\1/" | sort -u); do
+            if [ ! -f "site/assets/$f" ]; then
+              echo "::error::missing CSS asset site/assets/$f"; missing=1
+            fi
+          done
+          exit $missing
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

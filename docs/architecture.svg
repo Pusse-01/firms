@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif">
+<defs>
+  <style>
+    .ttl   { font-size:21px; font-weight:700; fill:#0f172a; }
+    .sub   { font-size:11.5px; fill:#64748b; }
+    .lname { font-size:12.5px; font-weight:700; letter-spacing:.6px; }
+    .ltag  { font-size:9.5px; font-weight:700; letter-spacing:.5px; fill:#fff; }
+    .h     { font-size:11px; font-weight:700; fill:#1e293b; }
+    .b     { font-size:10.2px; fill:#475569; }
+    .m     { font-size:9.6px; fill:#64748b; font-family:'SF Mono',Menlo,Consolas,monospace; }
+    .alab  { font-size:9.5px; fill:#64748b; font-style:italic; }
+    .lg    { font-size:10px; fill:#475569; }
+    .cap   { font-size:9.3px; fill:#94a3b8; }
+  </style>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#cbd5e1"/>
+  </marker>
+</defs>
+
+<rect width="1600" height="900" fill="#ffffff"/>
+
+<!-- ═══ TITLE ═══ -->
+<text x="36" y="38" class="ttl">FIRMS v2 — High-Fidelity Emergency Response Simulation Testbed</text>
+<text x="36" y="58" class="sub">Study 4 · Adaptive Human-AI Collaboration for Emergency Response · Drone-assisted bushfire response · Nirodya Pussadeniya</text>
+
+<!-- ═══════════ LAYER 1 · HUMAN INTERACTION ═══════════ -->
+<rect x="36" y="84" width="1150" height="148" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="36" y="84" width="1150" height="24" rx="9" fill="#2563eb"/>
+<rect x="36" y="99" width="1150" height="9" fill="#2563eb"/>
+<text x="50" y="101" class="ltag">HUMAN INTERACTION LAYER</text>
+<text x="1172" y="101" class="ltag" text-anchor="end" opacity=".85">participants &amp; researchers</text>
+
+<rect x="52" y="120" width="552" height="100" rx="7" fill="#fff" stroke="#bfdbfe"/>
+<circle cx="66" cy="137" r="4" fill="#16a34a"/>
+<text x="78" y="141" class="h">Administrator Portal — Scenario Designer</text>
+<text x="66" y="159" class="b">Environment &amp; asset configuration · patrol stations · sensor payloads</text>
+<text x="66" y="175" class="b">Mission event timeline (controlled stimuli) · seeded determinism</text>
+<text x="66" y="191" class="b">Autonomy condition C1 / C2 / C3 — the independent variable</text>
+<text x="66" y="209" class="m">→ scenario_spec.json  (versioned, reusable)</text>
+
+<rect x="618" y="120" width="552" height="100" rx="7" fill="#fff" stroke="#bfdbfe"/>
+<circle cx="632" cy="137" r="4" fill="#16a34a"/>
+<text x="644" y="141" class="h">Operator Portal — Live Mission Supervision</text>
+<text x="632" y="159" class="b">UAV telemetry · fire queue · direct-to-coordinate tasking</text>
+<text x="632" y="175" class="b">AI recommendations: accept / modify / override / recall</text>
+<text x="632" y="191" class="b">Doubles as behavioural sensing platform (latency, reliance)</text>
+<text x="632" y="209" class="m">→ interaction_events.jsonl</text>
+
+<!-- arrows L1 <-> L2 -->
+<line x1="330" y1="234" x2="330" y2="254" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="342" y="249" class="alab">operator actions · behavioural observations</text>
+<line x1="900" y1="254" x2="900" y2="234" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="912" y="249" class="alab">information presentation · recommendation timing</text>
+
+<!-- ═══════════ LAYER 2 · HUMAN-AWARE AUTONOMY ═══════════ -->
+<rect x="36" y="258" width="1150" height="104" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="7 4"/>
+<rect x="36" y="258" width="1150" height="24" rx="9" fill="#7c3aed"/>
+<rect x="36" y="273" width="1150" height="9" fill="#7c3aed"/>
+<text x="50" y="275" class="ltag">HUMAN-AWARE AUTONOMY LAYER</text>
+<text x="1172" y="275" class="ltag" text-anchor="end" opacity=".85">STUDY 3 · IN INTEGRATION</text>
+
+<rect x="52" y="294" width="552" height="56" rx="7" fill="#fff" stroke="#ddd6fe"/>
+<circle cx="66" cy="311" r="4" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="78" y="315" class="h">Theory of Mind Module</text>
+<text x="66" y="335" class="b">Estimates operator workload · trust · intent from interaction behaviour only</text>
+
+<rect x="618" y="294" width="552" height="56" rx="7" fill="#fff" stroke="#ddd6fe"/>
+<circle cx="632" cy="311" r="4" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="644" y="315" class="h">Adaptive Autonomy Controller</text>
+<text x="632" y="335" class="b">Gates level of automation, explanation strategy, decision batching</text>
+
+<line x1="330" y1="364" x2="330" y2="384" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="342" y="379" class="alab">autonomy level · gating policy</text>
+<line x1="900" y1="384" x2="900" y2="364" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="912" y="379" class="alab">agent state · task context</text>
+
+<!-- ═══════════ LAYER 3 · AUTONOMOUS DECISION ═══════════ -->
+<rect x="36" y="388" width="1150" height="150" rx="9" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+<rect x="36" y="388" width="1150" height="24" rx="9" fill="#0891b2"/>
+<rect x="36" y="403" width="1150" height="9" fill="#0891b2"/>
+<text x="50" y="405" class="ltag">AUTONOMOUS DECISION LAYER — external Python planning service</text>
+<text x="1172" y="405" class="ltag" text-anchor="end" opacity=".85">STUDIES 1 &amp; 2</text>
+
+<rect x="52" y="424" width="440" height="100" rx="7" fill="#fff" stroke="#a5f3fc" stroke-dasharray="6 4"/>
+<circle cx="66" cy="441" r="4" fill="none" stroke="#0891b2" stroke-width="1.6"/>
+<text x="78" y="445" class="h">ASTRA — Hierarchical Multi-Agent RL</text>
+<text x="66" y="464" class="b">High-level skill coordinator → task allocation</text>
+<text x="66" y="480" class="b">Low-level skill execution policies per agent</text>
+<text x="66" y="496" class="b">Asynchronous termination · dynamic reallocation</text>
+<text x="66" y="512" class="b">Multi-objective prioritisation (Study 2)</text>
+
+<rect x="506" y="424" width="322" height="100" rx="7" fill="#fff" stroke="#a5f3fc"/>
+<circle cx="520" cy="441" r="4" fill="#16a34a"/>
+<text x="532" y="445" class="h">Perception</text>
+<text x="520" y="464" class="b">YOLOv8n fire &amp; smoke detection</text>
+<text x="520" y="480" class="b">Confidence thresholding (0.75)</text>
+<text x="520" y="496" class="b">Geo-projection to lat/lon</text>
+<text x="520" y="512" class="m">yolov8n.pt · EO / IR frames</text>
+
+<rect x="842" y="424" width="328" height="100" rx="7" fill="#fff" stroke="#a5f3fc"/>
+<circle cx="856" cy="441" r="4" fill="#16a34a"/>
+<text x="868" y="445" class="h">Classical Planning (baselines)</text>
+<text x="856" y="464" class="b">A* / D* path finding — UE5 C++ components</text>
+<text x="856" y="480" class="b">OR-Tools vehicle routing &amp; allocation</text>
+<text x="856" y="496" class="b">Replanning under uncertainty</text>
+<text x="856" y="512" class="m">ORtools.py · AStar/DStarPathFindingComponent</text>
+
+<line x1="330" y1="540" x2="330" y2="560" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="342" y="555" class="alab">control commands · waypoints · task assignment</text>
+<line x1="900" y1="560" x2="900" y2="540" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="912" y="555" class="alab">observations · telemetry · sensor frames</text>
+
+<!-- ═══════════ LAYER 4 · COMMUNICATION ═══════════ -->
+<rect x="36" y="564" width="1150" height="118" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<rect x="36" y="564" width="1150" height="24" rx="9" fill="#ea580c"/>
+<rect x="36" y="579" width="1150" height="9" fill="#ea580c"/>
+<text x="50" y="581" class="ltag">COMMUNICATION LAYER</text>
+<text x="1172" y="581" class="ltag" text-anchor="end" opacity=".85">persistent bidirectional TCP</text>
+
+<rect x="52" y="600" width="352" height="66" rx="7" fill="#fff" stroke="#fed7aa"/>
+<circle cx="66" cy="617" r="4" fill="#16a34a"/>
+<text x="78" y="621" class="h">Socket Bridge</text>
+<text x="66" y="640" class="m">127.0.0.1:1234 · space-delimited float frames</text>
+<text x="66" y="656" class="b">UE5 client (bp_tcpRelay) ↔ Python server</text>
+
+<rect x="418" y="600" width="410" height="66" rx="7" fill="#fff" stroke="#fed7aa"/>
+<circle cx="432" cy="617" r="4" fill="#16a34a"/>
+<text x="444" y="621" class="h">Message Types</text>
+<text x="432" y="640" class="b">telemetry (23 fields) · waypoints · task assign / reassign</text>
+<text x="432" y="656" class="b">termination signals · env updates · acks &amp; heartbeats</text>
+
+<rect x="842" y="600" width="328" height="66" rx="7" fill="#fff" stroke="#fed7aa"/>
+<circle cx="856" cy="617" r="4" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+<text x="868" y="621" class="h">Degradation Modelling</text>
+<text x="856" y="640" class="b">Latency · packet loss · intermittent connectivity</text>
+<text x="856" y="656" class="b">Comms blackout scenarios</text>
+
+<line x1="330" y1="684" x2="330" y2="704" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="342" y="699" class="alab">actuation → UAV agents</text>
+<line x1="900" y1="704" x2="900" y2="684" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="912" y="699" class="alab">world state → planning service</text>
+
+<!-- ═══════════ LAYER 5 · ENVIRONMENT SIMULATION ═══════════ -->
+<rect x="36" y="708" width="1150" height="148" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<rect x="36" y="708" width="1150" height="24" rx="9" fill="#16a34a"/>
+<rect x="36" y="723" width="1150" height="9" fill="#16a34a"/>
+<text x="50" y="725" class="ltag">ENVIRONMENT SIMULATION LAYER — Unreal Engine 5</text>
+<text x="1172" y="725" class="ltag" text-anchor="end" opacity=".85">physics · rendering · sensing</text>
+
+<rect x="52" y="744" width="352" height="98" rx="7" fill="#fff" stroke="#bbf7d0"/>
+<circle cx="66" cy="761" r="4" fill="#16a34a"/>
+<text x="78" y="765" class="h">Geospatial World</text>
+<text x="66" y="784" class="b">Cesium terrain — Victoria Range, Grampians</text>
+<text x="66" y="800" class="b">Vegetation, topography, satellite imagery</text>
+<text x="66" y="816" class="b">Wind, temperature, humidity, FFDI</text>
+<text x="66" y="834" class="m">CesiumForUnreal · GISSurvey</text>
+
+<rect x="418" y="744" width="410" height="98" rx="7" fill="#fff" stroke="#bbf7d0"/>
+<circle cx="432" cy="761" r="4" fill="#16a34a"/>
+<text x="444" y="765" class="h">UAV Agents  (heterogeneous)</text>
+<text x="432" y="784" class="b">Flight dynamics · direct-to-coordinate tasking · loiter orbits</text>
+<text x="432" y="800" class="b">EO / IR sensor payloads · onboard camera feed</text>
+<text x="432" y="816" class="b">Battery depletion · comms range · equipment faults</text>
+<text x="432" y="834" class="m">bp_pythonPawn · EZPilot</text>
+
+<rect x="842" y="744" width="328" height="98" rx="7" fill="#fff" stroke="#bbf7d0"/>
+<circle cx="856" cy="761" r="4" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+<text x="868" y="765" class="h">Fire Behaviour &amp; Internal Bus</text>
+<text x="856" y="784" class="b">Propagation driven by wind / fuel / FFDI</text>
+<text x="856" y="800" class="b">Smoke &amp; fire VFX for sensor realism</text>
+<text x="856" y="816" class="b">Ops controller ↔ drone ↔ environment manager</text>
+<text x="856" y="834" class="m">M5VFXVOL2 · bpi_relay message bus</text>
+
+<!-- ═══════════ RIGHT RAIL ═══════════ -->
+<rect x="1206" y="84" width="358" height="278" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+<rect x="1206" y="84" width="358" height="24" rx="9" fill="#475569"/>
+<rect x="1206" y="99" width="358" height="9" fill="#475569"/>
+<text x="1220" y="101" class="ltag">EXPERIMENT MANAGEMENT LAYER</text>
+
+<text x="1222" y="130" class="h">Scenario &amp; Session Control</text>
+<text x="1222" y="149" class="b">Loads scenario_spec.json, schedules</text>
+<text x="1222" y="164" class="b">mission events, drives simulation state</text>
+<text x="1222" y="186" class="h">Reproducibility</text>
+<text x="1222" y="205" class="b">Fixed seed + declarative event timeline</text>
+<text x="1222" y="220" class="b">→ identical conditions per participant</text>
+<text x="1222" y="242" class="h">Counterbalanced Conditions</text>
+<text x="1222" y="261" class="b">C1 Manual supervisory control</text>
+<text x="1222" y="276" class="b">C2 Fixed autonomy</text>
+<text x="1222" y="291" class="b">C3 Adaptive autonomy (ToM-gated)</text>
+<text x="1222" y="313" class="h">Telemetry Logging &amp; Replay</text>
+<text x="1222" y="332" class="b">All streams synchronised on sim clock</text>
+<text x="1222" y="347" class="b">Full mission timeline reconstruction</text>
+
+<rect x="1206" y="378" width="358" height="288" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+<rect x="1206" y="378" width="358" height="24" rx="9" fill="#475569"/>
+<rect x="1206" y="393" width="358" height="9" fill="#475569"/>
+<text x="1220" y="395" class="ltag">DATA COLLECTION — 4 CATEGORIES</text>
+
+<rect x="1222" y="416" width="326" height="52" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<rect x="1222" y="416" width="4" height="52" rx="2" fill="#ea580c"/>
+<text x="1238" y="434" class="h">1 · Environment</text>
+<text x="1238" y="452" class="b">Fire location &amp; spread, weather, visibility,</text>
+<text x="1238" y="464" class="b">comms availability, mission events</text>
+
+<rect x="1222" y="476" width="326" height="52" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<rect x="1222" y="476" width="4" height="52" rx="2" fill="#16a34a"/>
+<text x="1238" y="494" class="h">2 · Autonomous System</text>
+<text x="1238" y="512" class="b">UAV pose, battery, trajectories, task</text>
+<text x="1238" y="524" class="b">assignments, skill selection, decisions</text>
+
+<rect x="1222" y="536" width="326" height="52" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<rect x="1222" y="536" width="4" height="52" rx="2" fill="#2563eb"/>
+<text x="1238" y="554" class="h">3 · Human Interaction</text>
+<text x="1238" y="572" class="b">Decision latency, accept / override,</text>
+<text x="1238" y="584" class="b">interventions, manual commands</text>
+
+<rect x="1222" y="596" width="326" height="58" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<rect x="1222" y="596" width="4" height="58" rx="2" fill="#7c3aed"/>
+<text x="1238" y="614" class="h">4 · Experimental Outcome</text>
+<text x="1238" y="632" class="b">Mission success, response time, coverage</text>
+<text x="1238" y="644" class="b">+ NASA-TLX &amp; trust (post-session)</text>
+
+<rect x="1206" y="682" width="358" height="174" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<rect x="1206" y="682" width="358" height="24" rx="9" fill="#d97706"/>
+<rect x="1206" y="697" width="358" height="9" fill="#d97706"/>
+<text x="1220" y="699" class="ltag">EVALUATION — STUDY 5</text>
+<text x="1222" y="728" class="b">Human-in-the-loop comparison across the</text>
+<text x="1222" y="743" class="b">three autonomy conditions, within-subject.</text>
+<text x="1222" y="765" class="h">Operational measures</text>
+<text x="1222" y="783" class="b">mission success · response time · coverage</text>
+<text x="1222" y="805" class="h">Human-centred measures</text>
+<text x="1222" y="823" class="b">workload · trust · situation awareness ·</text>
+<text x="1222" y="838" class="b">reliance · collaboration quality</text>
+
+<!-- ═══════════ LEGEND ═══════════ -->
+<line x1="36" y1="868" x2="1564" y2="868" stroke="#e2e8f0" stroke-width="1"/>
+<circle cx="46" cy="884" r="4" fill="#16a34a"/>
+<text x="58" y="888" class="lg">Implemented — UE5 environment, TCP bridge, YOLO detection, path planning, both portals</text>
+<circle cx="640" cy="884" r="4" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="652" y="888" class="lg">In integration — hierarchical MARL (ASTRA), Theory of Mind, adaptive autonomy</text>
+<line x1="1200" y1="884" x2="1224" y2="884" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="1232" y="888" class="lg">Data / control flow between layers</text>
+</svg>

@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRMS — Adaptive Automation for Multi-Drone Bushfire Response</title>
+<meta name="description" content="A bushfire simulation instrument for studying whether adaptive automation reduces the cognitive load of an operator supervising multiple drones. Unreal Engine 5, YOLO fire detection, and synchronised physiological measurement.">
+<meta property="og:title" content="FIRMS — Adaptive Automation for Multi-Drone Bushfire Response">
+<meta property="og:description" content="A research instrument: bushfire simulation, fire detection, and synchronised physiological measurement of the human operator.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paper, not screen. Warm near-white so long reading is comfortable and the
+     page prints and screenshots without a wall of ink. */
+  --paper:#fcfcfa; --surface:#ffffff; --alt:#f5f5f1;
+  --line:#e7e6e0; --line2:#d8d7cf;
+  --text:#181b1e; --dim:#585f68; --faint:#8b929a;
+  --ember:#b0421d; --ember-soft:#fbf1ec;
+  --gold:#8a6410; --ok:#1c7350; --purple:#54459f; --purple-soft:#f4f2fb;
+  --blue:#1b58bd;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);
+  font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+
+/* ── nav ─────────────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:50;background:rgba(252,252,250,.88);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;
+  letter-spacing:-.01em;font-size:16px;color:var(--text);font-family:var(--serif)}
+.brand span{font-size:18px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:13.5px}
+nav .links a{color:var(--dim)}
+nav .links a:hover{color:var(--text);text-decoration:none}
+.gh{border:1px solid var(--line2);border-radius:6px;padding:5px 12px;
+  color:var(--text)!important;font-size:13px}
+.gh:hover{border-color:var(--ember);color:var(--ember)!important;
+  text-decoration:none!important}
+@media(max-width:820px){nav .links a:not(.gh){display:none}}
+
+/* ── hero ────────────────────────────────────────────────────────── */
+header{border-bottom:1px solid var(--line);padding-bottom:64px}
+.hero-in{padding:78px 0 40px;max-width:52rem}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--ember);margin-bottom:20px}
+h1{font-family:var(--serif);font-size:clamp(33px,5.2vw,54px);line-height:1.1;
+  letter-spacing:-.018em;margin:0 0 22px;font-weight:600;max-width:18ch}
+h1 em{font-style:italic;color:var(--ember)}
+.lede{font-size:clamp(16.5px,2vw,19.5px);color:var(--dim);max-width:60ch;
+  margin:0 0 30px;line-height:1.62}
+.cta{display:flex;flex-wrap:wrap;gap:11px}
+.btn{display:inline-block;padding:10px 19px;border-radius:6px;font-size:14.5px;
+  font-weight:500;border:1px solid var(--line2);transition:border-color .15s}
+.btn:hover{text-decoration:none}
+.btn.p{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn.p:hover{background:#983717;border-color:#983717}
+.btn.s{color:var(--text);background:var(--surface)}
+.btn.s:hover{border-color:var(--ember);color:var(--ember)}
+.hero-fig{margin-top:8px}
+
+/* ── sections ────────────────────────────────────────────────────── */
+section{padding:76px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+h2{font-family:var(--serif);font-size:clamp(25px,3.3vw,34px);line-height:1.2;
+  letter-spacing:-.014em;margin:0 0 18px;font-weight:600}
+h3{font-size:16.5px;margin:0 0 9px;font-weight:600;letter-spacing:-.005em}
+p{margin:0 0 16px}
+.sub{color:var(--dim);max-width:64ch}
+.note{font-size:14px;color:var(--faint);max-width:70ch}
+
+/* ── grids ───────────────────────────────────────────────────────── */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:22px}
+.card .ic{font-size:19px;margin-bottom:12px;display:block;
+  filter:saturate(.72)}
+.card p{font-size:14.5px;color:var(--dim);margin:0;line-height:1.62}
+.card p + p{margin-top:10px}
+
+/* ── stats ───────────────────────────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;
+  overflow:hidden;margin-top:38px}
+.stat{background:var(--surface);padding:20px 20px}
+.stat b{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;
+  font-family:var(--serif);color:var(--ember);line-height:1.2}
+.stat span{font-size:12.5px;color:var(--dim);display:block;margin-top:5px;
+  line-height:1.45}
+
+/* ── tables ──────────────────────────────────────────────────────── */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px;
+  margin-top:24px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--alt);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);font-weight:600;white-space:nowrap}
+td{color:var(--dim)}
+td b{color:var(--text);font-weight:600}
+tr:last-child td{border-bottom:none}
+td code{font-family:var(--mono);font-size:12.5px;color:var(--ember)}
+td.cite{color:var(--faint);font-size:12.5px;font-style:italic}
+
+/* ── code ────────────────────────────────────────────────────────── */
+pre{background:var(--alt);border:1px solid var(--line);border-radius:8px;
+  padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;
+  line-height:1.62;color:var(--text);margin:0 0 16px}
+pre .c{color:var(--faint)}
+pre .k{color:var(--ember)}
+code{font-family:var(--mono);font-size:.88em;color:var(--ember)}
+.sub code,.note code,.card p code,figcaption code{
+  background:var(--ember-soft);border-radius:4px;padding:1px 5px}
+
+/* ── shots ───────────────────────────────────────────────────────── */
+figure{margin:0}
+.shot{border:1px solid var(--line);border-radius:9px;overflow:hidden;
+  background:var(--alt)}
+figcaption{font-size:13.5px;color:var(--faint);margin-top:11px;line-height:1.58;
+  max-width:72ch}
+figcaption b{color:var(--dim);font-weight:600}
+
+/* ── pills ───────────────────────────────────────────────────────── */
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.pill{font-size:11.5px;font-family:var(--mono);padding:3px 10px;
+  border-radius:20px;border:1px solid var(--line2);color:var(--dim)}
+.pill.on{border-color:var(--ok);color:var(--ok)}
+.pill.wip{border-color:var(--gold);color:var(--gold)}
+
+/* ── status list ─────────────────────────────────────────────────── */
+.status{list-style:none;padding:0;margin:24px 0 0;font-size:14.5px}
+.status li{display:flex;gap:14px;padding:11px 0;
+  border-bottom:1px solid var(--line);align-items:baseline}
+.status li:last-child{border-bottom:none}
+.status .m{font-family:var(--mono);font-size:10.5px;width:76px;flex-shrink:0;
+  letter-spacing:.09em}
+.status .done .m{color:var(--ok)}
+.status .part .m{color:var(--gold)}
+.status .todo .m{color:var(--faint)}
+.status .t{color:var(--dim);line-height:1.6}
+.status .t b{color:var(--text);font-weight:600}
+
+footer{padding:44px 0 64px;color:var(--faint);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline}
+footer a{color:var(--dim)}
+.sp{margin-left:auto}
+svg.arch{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span>🔥</span> FIRMS</a>
+  <div class="links">
+    <a href="#what">Overview</a>
+    <a href="#detect">Detection</a>
+    <a href="#measure">Measurement</a>
+    <a href="#scenarios">Scenarios</a>
+    <a href="#start">Get started</a>
+    <a class="gh" href="https://github.com/Pusse-01/firms">GitHub ↗</a>
+  </div>
+</div></nav>
+
+<header id="top">
+  <div class="wrap hero-in">
+    <div class="eyebrow">Human–Automation Teaming Research Instrument</div>
+    <h1>Does adaptive automation actually reduce <em>operator load</em>?</h1>
+    <p class="lede">
+      FIRMS is a bushfire simulation built to answer that question properly. Drones
+      fly over real terrain, a detector finds fire in their camera feeds, and a
+      planner decides where they should go — while every decision the human
+      operator makes is recorded alongside what their eyes, face and brain were
+      doing at that moment.
+    </p>
+    <div class="cta">
+      <a class="btn p" href="#start">Run it locally</a>
+      <a class="btn s" href="https://github.com/Pusse-01/firms/tree/main/docs">Read the docs</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="hero-fig">
+      <div class="shot"><img src="assets/drone-view.jpg" alt="A drone camera frame 250 m above a bushfire burning through vegetation on real Grampians terrain, rendered in Unreal Engine 5."></div>
+      <figcaption><b>What the detector sees.</b> A drone camera frame 250&nbsp;m
+        above the fire front, over real Grampians topography streamed by Cesium.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>21,527</b><span>labelled fire &amp; smoke images</span></div>
+      <div class="stat"><b>0.78</b><span>detector mAP@50 on held-out validation</span></div>
+      <div class="stat"><b>8</b><span>scenarios from the literature</span></div>
+      <div class="stat"><b>5</b><span>synchronised measurement channels</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ── what it is ─────────────────────────────────────────────────── -->
+<section id="what"><div class="wrap">
+  <div class="sec-label">What this is</div>
+  <h2>An instrument, not a product</h2>
+  <p class="sub">
+    The simulation is not the research. It is the wind tunnel the research runs
+    in: good enough to be believable, and reproducible enough that every
+    participant meets an identical emergency.
+  </p>
+  <p class="sub">
+    A human operator supervises a small fleet of fire-spotting drones during a
+    bushfire. An AI coordinator recommends which aircraft to send where. The
+    operator can accept, modify or override — and the system measures what that
+    costs them.
+  </p>
+
+  <div class="grid g4" style="margin-top:34px">
+    <div class="card"><span class="ic">🌏</span><h3>The world</h3>
+      <p>Unreal Engine 5.6 with Cesium terrain — real topography in the Victorian
+      Grampians, live fire and smoke particles, drone cameras.</p></div>
+    <div class="card"><span class="ic">🧠</span><h3>The brain</h3>
+      <p>A dependency-free Python service: perception, task allocation, path
+      planning, and the scenario engine. Unreal makes no decisions.</p></div>
+    <div class="card"><span class="ic">🖥️</span><h3>The interface</h3>
+      <p>Two live dashboards — an Operator Portal for the participant and an
+      Admin Portal for the researcher who designs the run.</p></div>
+    <div class="card"><span class="ic">📊</span><h3>The measurement</h3>
+      <p>Every mission event, decision latency, gaze point, facial expression and
+      EEG band power, in one queryable SQLite file.</p></div>
+  </div>
+</div></section>
+
+<!-- ── architecture ───────────────────────────────────────────────── -->
+<section id="arch"><div class="wrap">
+  <div class="sec-label">Architecture</div>
+  <h2>Five layers, one contract</h2>
+  <p class="sub">
+    Unreal and Python exchange 23 space-separated floats per newline-terminated
+    frame over a local TCP socket. That single contract is why the renderer, the
+    planner and the policy can each be replaced without touching the others.
+  </p>
+
+  <div class="card" style="margin-top:28px;padding:26px 22px">
+  <svg class="arch" viewBox="0 0 900 430" role="img"
+       aria-label="Five-layer architecture: Unreal world, TCP transport, perception, decision, and human interaction, with measurement running alongside.">
+    <defs>
+      <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 z" fill="var(--faint)"/>
+      </marker>
+    </defs>
+    <g font-family="Inter,system-ui,sans-serif">
+      <!-- layer 5 -->
+      <rect x="20" y="14" width="560" height="66" rx="8" fill="var(--surface)" stroke="var(--line2)"/>
+      <text x="40" y="41" fill="var(--text)" font-size="15" font-weight="600">5 · Human interaction</text>
+      <text x="40" y="63" fill="var(--dim)" font-size="12.5">Operator Portal · Admin Portal · ISA workload probe</text>
+      <text x="556" y="41" fill="var(--ok)" font-size="11" text-anchor="end" font-family="JetBrains Mono,monospace">LIVE</text>
+
+      <!-- layer 4 -->
+      <rect x="20" y="94" width="560" height="66" rx="8" fill="var(--surface)" stroke="var(--line2)"/>
+      <text x="40" y="121" fill="var(--text)" font-size="15" font-weight="600">4 · Decision</text>
+      <text x="40" y="143" fill="var(--dim)" font-size="12.5">Task allocation · A* / OR-Tools · scenario engine</text>
+      <text x="556" y="121" fill="var(--ok)" font-size="11" text-anchor="end" font-family="JetBrains Mono,monospace">LIVE</text>
+
+      <!-- layer 3 -->
+      <rect x="20" y="174" width="560" height="66" rx="8" fill="var(--surface)" stroke="var(--line2)"/>
+      <text x="40" y="201" fill="var(--text)" font-size="15" font-weight="600">3 · Perception</text>
+      <text x="40" y="223" fill="var(--dim)" font-size="12.5">YOLO fire &amp; smoke detection · geolocation from altitude</text>
+      <text x="556" y="201" fill="var(--ok)" font-size="11" text-anchor="end" font-family="JetBrains Mono,monospace">TRAINED</text>
+
+      <!-- layer 2 -->
+      <rect x="20" y="254" width="560" height="66" rx="8" fill="var(--ember-soft)" stroke="var(--ember)"/>
+      <text x="40" y="281" fill="var(--text)" font-size="15" font-weight="600">2 · Transport</text>
+      <text x="40" y="303" fill="var(--ember)" font-size="12.5" font-family="JetBrains Mono,monospace">TCP 127.0.0.1:1234+ · 23 floats · magic 7777.0</text>
+
+      <!-- layer 1 -->
+      <rect x="20" y="334" width="560" height="66" rx="8" fill="var(--surface)" stroke="var(--line2)"/>
+      <text x="40" y="361" fill="var(--text)" font-size="15" font-weight="600">1 · World</text>
+      <text x="40" y="383" fill="var(--dim)" font-size="12.5">Unreal Engine 5.6 · Cesium terrain · fire VFX · cameras</text>
+      <text x="556" y="361" fill="var(--ok)" font-size="11" text-anchor="end" font-family="JetBrains Mono,monospace">LIVE</text>
+
+      <!-- measurement rail -->
+      <rect x="620" y="14" width="260" height="386" rx="8" fill="var(--purple-soft)" stroke="var(--purple)"/>
+      <text x="640" y="41" fill="var(--purple)" font-size="14" font-weight="600">Measurement</text>
+      <text x="640" y="64" fill="var(--dim)" font-size="12">runs alongside every layer</text>
+      <line x1="640" y1="80" x2="860" y2="80" stroke="var(--line)"/>
+      <text x="640" y="108" fill="var(--text)" font-size="12.5">▸ decisions &amp; latency</text>
+      <text x="640" y="134" fill="var(--text)" font-size="12.5">▸ pointer dwell per panel</text>
+      <text x="640" y="160" fill="var(--text)" font-size="12.5">▸ gaze &amp; area of interest</text>
+      <text x="640" y="186" fill="var(--text)" font-size="12.5">▸ facial valence / arousal</text>
+      <text x="640" y="212" fill="var(--text)" font-size="12.5">▸ EEG band powers</text>
+      <text x="640" y="238" fill="var(--text)" font-size="12.5">▸ ISA self-report</text>
+      <text x="640" y="264" fill="var(--text)" font-size="12.5">▸ drone trajectories</text>
+      <line x1="640" y1="286" x2="860" y2="286" stroke="var(--line)"/>
+      <text x="640" y="314" fill="var(--gold)" font-size="12.5" font-family="JetBrains Mono,monospace">session_*.jsonl</text>
+      <text x="640" y="338" fill="var(--gold)" font-size="12.5" font-family="JetBrains Mono,monospace">firms.db</text>
+      <text x="640" y="374" fill="var(--faint)" font-size="11.5">one row per event, aligned</text>
+      <text x="640" y="391" fill="var(--faint)" font-size="11.5">on simulated time</text>
+
+      <!-- arrows between layers -->
+      <line x1="300" y1="254" x2="300" y2="242" stroke="var(--faint)" marker-end="url(#a)"/>
+      <line x1="300" y1="334" x2="300" y2="322" stroke="var(--faint)" marker-end="url(#a)"/>
+      <line x1="300" y1="174" x2="300" y2="162" stroke="var(--faint)" marker-end="url(#a)"/>
+      <line x1="300" y1="94" x2="300" y2="82" stroke="var(--faint)" marker-end="url(#a)"/>
+      <line x1="580" y1="200" x2="616" y2="200" stroke="var(--purple)" marker-end="url(#a)"/>
+    </g>
+  </svg>
+  </div>
+  <p class="note" style="margin-top:14px">
+    Field 6 of every frame must equal <code>7777.0</code>. Without it, the TCP
+    plugin's three-float demo stub was accepted, zero-padded, and drawn as a
+    drone parked at the georeference origin — a dashboard confidently displaying
+    fiction. It now falls back to the scenario model and says <code>MODEL</code>.
+  </p>
+</div></section>
+
+<!-- ── the dashboards ─────────────────────────────────────────────── -->
+<section id="dash"><div class="wrap">
+  <div class="sec-label">The interface</div>
+  <h2>What the participant sees</h2>
+  <p class="sub">
+    Fleet status on the left, the tactical picture in the middle, the AI
+    recommendation and fire queue on the right. Decision latency is timed in the
+    browser, from the moment the card appears to the moment of the click.
+  </p>
+  <figure style="margin-top:26px">
+    <div class="shot"><img src="assets/operator.jpg" alt="The FIRMS Operator Portal: drone fleet on the left, a satellite tactical map with drone and fire markers in the centre, and an AI recommendation card with accept, modify and override actions on the right."></div>
+    <figcaption><b>Operator Portal.</b> Under condition C1 the recommendation
+      panel never appears and every task is assigned by hand — which is why
+      clicking a fire in the queue opens a drone picker.</figcaption>
+  </figure>
+  <figure style="margin-top:34px">
+    <div class="shot"><img src="assets/admin.jpg" alt="The FIRMS Admin Portal scenario designer, showing mission configuration fields, a Why This Scenario panel with citations, and a live JSON view of the scenario specification."></div>
+    <figcaption><b>Admin Portal.</b> The scenario as you edit it, with the live
+      <code>scenario_spec.json</code> beside it, and the rationale and citations
+      for whichever preset is loaded.</figcaption>
+  </figure>
+  <figure style="margin-top:34px">
+    <div class="shot"><img src="assets/probe.jpg" alt="A modal dialogue over the operator dashboard reading Rate your CURRENT workload, with five buttons from Under-utilised to Excessive and a running response timer."></div>
+    <figcaption><b>ISA workload probe.</b> One rating, answered in about a
+      second, delivered at the moment of peak load. Modal on purpose — an
+      unobtrusive banner gets ignored under exactly the load being measured.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ── detection ──────────────────────────────────────────────────── -->
+<section id="detect"><div class="wrap">
+  <div class="sec-label">Perception</div>
+  <h2>A detector that can actually detect fire</h2>
+  <p class="sub">
+    The project inherited a file called <code>yolov8n.pt</code> sitting next to
+    code that called it "the fire model". It was the stock COCO checkpoint — 80
+    classes of person, car and dog, and no fire class at all. It has been
+    deleted, and replaced with a trained pipeline.
+  </p>
+
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card">
+      <h3>Real photographs</h3>
+      <p><b>D-Fire</b> — 21,527 images annotated in YOLO format, mirrored on the
+      Hugging Face Hub. Critically it includes thousands of <em>negatives</em>:
+      images with no fire in them, which is what stops the detector calling
+      every sunset a wildfire.</p>
+      <div class="pills">
+        <span class="pill">15,818 train</span><span class="pill">1,403 val</span>
+        <span class="pill">4,306 test</span><span class="pill">2 classes</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Synthetic frames from our own simulator</h3>
+      <p>The detector runs on Unreal frames, not photographs. So
+      <code>scripts/ue_fire_dataset.py</code> renders randomised bushfires and
+      derives every bounding box from the engine's own actor transforms —
+      projected through the camera, occlusion-tested against terrain, and merged
+      so a fire front is one annotation rather than twenty-six.</p>
+      <div class="pills">
+        <span class="pill">no hand labelling</span>
+        <span class="pill">domain-matched</span>
+        <span class="pill">kept as its own split</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="sub" style="margin-top:26px">
+    Both matter. A model trained only on photographs meets a domain it was never
+    shown; one trained only on synthetic frames learns Unreal's particle system
+    instead of fire. They are mixed for training and the synthetic frames are
+    <em>also</em> kept as a separate split, so the domain gap can be measured
+    rather than assumed.
+  </p>
+
+  <pre><span class="c"># Build the dataset, then train on a GPU node</span>
+python ml/fire_dataset.py --out datasets/fire --synthetic datasets/ue_fire
+sbatch scripts/hpc_train_fire.slurm</pre>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>YOLO11-s · 80 epochs @ 640px</th><th>mAP@50</th><th>mAP@50-95</th></tr></thead>
+      <tbody>
+        <tr><td><b>All classes</b></td><td><code>0.778</code></td><td><code>0.450</code></td></tr>
+        <tr><td>Smoke</td><td><code>0.838</code></td><td><code>0.513</code></td></tr>
+        <tr><td>Fire</td><td><code>0.719</code></td><td><code>0.389</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sub" style="margin-top:22px">
+    Smoke scores higher than fire, and that asymmetry is the useful part: from
+    250&nbsp;m a plume is large, slow and high-contrast against terrain, while
+    flame is small, often hidden under canopy, and easily confused with sunlit
+    orange ground. It also matches the operational case — a spotter drone sees
+    the column before it sees anything burning.
+  </p>
+
+  <p class="note">
+    Camera projection is unit-tested without Unreal
+    (<code>tests/test_projection.py</code>). Generated labels are never eyeballed,
+    so a sign error would not announce itself — it would quietly train the
+    detector on boxes in the wrong half of the image. Unreal is left-handed and
+    Z-up while most references for this maths are neither.
+  </p>
+</div></section>
+
+<!-- ── measurement ────────────────────────────────────────────────── -->
+<section id="measure"><div class="wrap">
+  <div class="sec-label">Measurement</div>
+  <h2>Three views of the same second</h2>
+  <p class="sub">
+    The interesting result is usually in the disagreement. An operator who
+    reports workload 2, hesitates for nine seconds, and shows a spiking
+    theta/alpha ratio is telling you something none of those three measures says
+    on its own.
+  </p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Channel</th><th>What it captures</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td><b>Behavioural</b></td><td>Decision latency, overrides, manual assignments, pointer dwell per panel</td><td>the dashboards themselves — no extra hardware</td></tr>
+        <tr><td><b>Subjective</b></td><td>ISA 1–5 workload rating and its response latency</td><td>a modal probe scheduled by the scenario</td></tr>
+        <tr><td><b>Ocular</b></td><td>Gaze position, area of interest, blinks</td><td>webcam + MediaPipe, calibrated per participant</td></tr>
+        <tr><td><b>Facial</b></td><td>Expression, valence, arousal</td><td>blendshapes combined by an action-unit heuristic</td></tr>
+        <tr><td><b>Physiological</b></td><td>Band powers, engagement index, theta/alpha ratio</td><td>any Lab Streaming Layer source — Muse, OpenBCI, Emotiv, g.tec</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card"><h3>Chunked, not per-sample</h3>
+      <p>A 32-channel cap at 256&nbsp;Hz is 8,192 values a second. One row each
+      would be four million rows per session. Raw signal is packed into float32
+      BLOBs; derived 1&nbsp;Hz metrics get ordinary indexed rows.</p></div>
+    <div class="card"><h3>No video is ever stored</h3>
+      <p>Frames are decoded, measured and discarded inside the client process on
+      the operator's own machine. Only numbers are posted. Participants are
+      identified by a pseudonym the researcher chooses.</p></div>
+    <div class="card"><h3>A fault never ends a run</h3>
+      <p>If the database cannot be written the store goes inert, the session
+      continues, the JSONL is untouched, and the fault is reported on
+      <code>/api/db/status</code> rather than raised.</p></div>
+  </div>
+
+  <p class="sub" style="margin-top:26px">
+    The dashboard publishes its own panel rectangles as it lays itself out, so
+    gaze is mapped to areas of interest that follow the real layout at the real
+    window size — not rectangles hard-coded in a client that would silently stop
+    matching.
+  </p>
+
+  <pre><span class="c">-- Decision latency against EEG engagement, per condition</span>
+<span class="k">SELECT</span> s.condition, <span class="k">AVG</span>(d.latency_ms), <span class="k">AVG</span>(m.value)
+<span class="k">FROM</span>   session s
+<span class="k">JOIN</span>   decision d      <span class="k">ON</span> d.session_id = s.id
+<span class="k">LEFT JOIN</span> physio_metric m <span class="k">ON</span> m.session_id = s.id
+       <span class="k">AND</span> m.metric = <span style="color:var(--ok)">'engagement_index'</span>
+       <span class="k">AND</span> <span class="k">ABS</span>(m.t - d.t) &lt; 5.0
+<span class="k">GROUP BY</span> s.condition;</pre>
+</div></section>
+
+<!-- ── scenarios ──────────────────────────────────────────────────── -->
+<section id="scenarios"><div class="wrap">
+  <div class="sec-label">Experimental design</div>
+  <h2>Eight scenarios, each justified</h2>
+  <p class="sub">
+    How much automation the operator gets is one independent variable. The
+    literature suggests <em>how the automation fails</em> predicts behaviour
+    better — so each preset manipulates one documented mechanism, and carries
+    its own rationale and citations in the file itself.
+  </p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Scenario</th><th>Manipulates</th><th>Grounded in</th></tr></thead>
+      <tbody>
+        <tr><td><code>baseline_low_tempo</code></td><td>nothing — the per-participant reference</td><td class="cite">Pope et&nbsp;al. (1995)</td></tr>
+        <tr><td><code>workload_surge</code></td><td>arrival rate against span of control</td><td class="cite">Cummings &amp; Mitchell (2008)</td></tr>
+        <tr><td><code>degraded_reliability</code></td><td>aid accuracy, stepped across the 0.70 line</td><td class="cite">Wickens &amp; Dixon (2007)</td></tr>
+        <tr><td><code>false_alarm_prone</code></td><td>compliance — acting on alarms</td><td class="cite">Dixon &amp; Wickens (2006)</td></tr>
+        <tr><td><code>miss_prone</code></td><td>reliance — trusting silence</td><td class="cite">Dixon et&nbsp;al. (2007)</td></tr>
+        <tr><td><code>silent_automation_failure</code></td><td>time to detect that help has stopped</td><td class="cite">Bainbridge (1983); Onnasch et&nbsp;al. (2014)</td></tr>
+        <tr><td><code>comms_degradation</code></td><td>uncertainty about the system's own state</td><td class="cite">Chen et&nbsp;al. (2011)</td></tr>
+        <tr><td><code>escalating_emergency</code></td><td>time pressure plus resource scarcity</td><td class="cite">Klein (1993); Endsley (1995)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card">
+      <h3>The silent failure is genuinely silent</h3>
+      <p>After four minutes of reliable support the coordinator stops
+      recommending and says nothing. The recommendation panel reads exactly as
+      it does when the aid is merely idle. The test suite asserts this, because
+      it is the one property that makes the scenario valid.</p>
+    </div>
+    <div class="card">
+      <h3>Degraded means plausible, not absurd</h3>
+      <p>Below full reliability the aid names the <em>second-nearest</em>
+      aircraft. An obviously silly suggestion would be rejected on sight and
+      would measure nothing; a plausible-but-worse one is the failure mode that
+      is actually hard to catch.</p>
+    </div>
+  </div>
+
+  <p class="note" style="margin-top:22px">
+    Every preset is executed end to end by
+    <code>tests/test_scenario_library.py</code>, which asserts what each event
+    was supposed to change. A scenario that validates but quietly does nothing
+    costs a participant and is discovered when the data comes back empty.
+  </p>
+</div></section>
+
+<!-- ── status ─────────────────────────────────────────────────────── -->
+<section id="status"><div class="wrap">
+  <div class="sec-label">Honest status</div>
+  <h2>What works, and what does not</h2>
+  <ul class="status">
+    <li class="done"><span class="m">WORKING</span><span class="t"><b>Unreal simulation on macOS (Apple Silicon)</b> — builds and runs, Cesium terrain streaming with collision</span></li>
+    <li class="done"><span class="m">WORKING</span><span class="t"><b>Unreal ↔ Python link</b> — verified end to end, with regression coverage for every failure it has actually had</span></li>
+    <li class="done"><span class="m">WORKING</span><span class="t"><b>Both dashboards</b> — live, authenticated, deployable over a network</span></li>
+    <li class="done"><span class="m">WORKING</span><span class="t"><b>Fire detection</b> — trained on 21,527 images; synthetic capture with auto-derived labels</span></li>
+    <li class="done"><span class="m">WORKING</span><span class="t"><b>Session database</b> — mission, physiological and behavioural streams in one queryable file</span></li>
+    <li class="done"><span class="m">WORKING</span><span class="t"><b>Scenario library</b> — eight presets, eleven event types, all executed by tests</span></li>
+    <li class="part"><span class="m">PARTIAL</span><span class="t"><b>Fire spread model</b> — fires grow, but there is no propagation model behind it</span></li>
+    <li class="part"><span class="m">PARTIAL</span><span class="t"><b>Theory-of-Mind estimate</b> — a behavioural proxy driving adaptive autonomy, not a validated model</span></li>
+    <li class="todo"><span class="m">PLANNED</span><span class="t"><b>MARL / ASTRA planner</b> — the socket contract is designed so a learned policy can replace the current planner without touching Unreal</span></li>
+    <li class="todo"><span class="m">PLANNED</span><span class="t"><b>Multi-user HPC hosting</b> — scripts exist; concurrent participants do not</span></li>
+  </ul>
+</div></section>
+
+<!-- ── get started ────────────────────────────────────────────────── -->
+<section id="start"><div class="wrap">
+  <div class="sec-label">Get started</div>
+  <h2>Running it takes one command</h2>
+  <p class="sub">
+    The bridge and both dashboards use the Python standard library only. No
+    <code>pip install</code>, no virtualenv, no version conflicts — and
+    <b>Unreal is optional</b>: with the simulator closed, a built-in scenario
+    model drives the drones so you can develop, demonstrate and run pilot
+    sessions standalone.
+  </p>
+
+  <pre><span class="c"># the implementation repository is private — ask for access</span>
+git clone git@github.com:Pusse-01/drone-project.git
+<span class="k">cd</span> drone-project
+python3 server/bridge.py
+
+<span class="c"># then open</span>
+<span class="c">#   http://localhost:8000/operator   — the participant's view</span>
+<span class="c">#   http://localhost:8000/admin      — the scenario designer</span></pre>
+
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card"><h3>Add physiology</h3>
+      <p><code>pip install pylsl numpy</code>, start your amplifier's LSL
+      output, then <code>python clients/physio_lsl.py --kind EEG</code>.</p></div>
+    <div class="card"><h3>Add gaze &amp; expression</h3>
+      <p><code>pip install mediapipe opencv-python</code>, calibrate once per
+      participant, then run <code>clients/webcam_client.py</code>.</p></div>
+    <div class="card"><h3>Check it still works</h3>
+      <p>Six suites, no hardware required — protocol, access control, scenario
+      admin, physiological ingest, camera projection and the whole scenario
+      library.</p></div>
+  </div>
+
+  <p class="sub" style="margin-top:26px">
+    The <a href="https://github.com/Pusse-01/firms/tree/main/docs">full
+    documentation</a> is written for someone who has never opened Unreal Engine,
+    and runs from orientation through architecture, the dashboards, the
+    physiological pipeline and the scenario library.
+  </p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>FIRMS — bushfire simulation and human-automation teaming research.</span>
+  <span class="sp"><a href="https://github.com/Pusse-01/firms">github.com/Pusse-01/firms</a></span>
+</div></footer>
+
+</body>
+</html>
